@@ -195,38 +195,38 @@ La aplicación consulta el *discovery* en `KEYCLOAK_INTERNAL_URL` y **verifica e
 
 ## 9. Capturas de pantalla
 
-> Coloca tus capturas en la carpeta `docs/screenshots/` usando los nombres indicados a continuación para que se rendericen automáticamente en este README.
+> Las capturas de la ejecución se encuentran en la carpeta `Capturas/` en la raíz del repositorio.
 
 | Archivo | Descripción de la captura |
 | --- | --- |
-| `docs/screenshots/01-inicio.png` | Página de inicio pública (`/`) con botón de inicio de sesión. |
-| `docs/screenshots/02-login-keycloak.png` | Formulario de inicio de sesión y enlace de registro en Keycloak. |
-| `docs/screenshots/03-dashboard-usuario.png` | Dashboard (`/dashboard`) mostrando los datos y roles del usuario autenticado. |
-| `docs/screenshots/04-admin-403.png` | Página de acceso denegado (`403`) al intentar entrar a `/admin` con `usuario`. |
-| `docs/screenshots/05-panel-admin.png` | Panel `/admin` con el usuario `admin` mostrando la lista de usuarios del realm. |
-| `docs/screenshots/06-keycloak-roles.png` | Consola de Keycloak mostrando los roles `admin` y `user` en el realm `distribuidas`. |
-| `docs/screenshots/07-logout.png` | Pantalla de confirmación tras cerrar sesión completamente en la app y en Keycloak. |
+| `Capturas/01-inicio.png` | Página de inicio pública (`/`) con botón de inicio de sesión. |
+| `Capturas/02-login-keycloak.png` | Formulario de inicio de sesión y enlace de registro en Keycloak. |
+| `Capturas/03-dashboard-usuario.png` | Dashboard (`/dashboard`) mostrando los datos y roles del usuario autenticado. |
+| `Capturas/04-admin-403.png` | Página de acceso denegado (`403`) al intentar entrar a `/admin` con `usuario`. |
+| `Capturas/05-panel-admin.png` | Panel `/admin` con el usuario `admin` mostrando la lista de usuarios del realm. |
+| `Capturas/06-keycloak-roles.png` | Consola de Keycloak mostrando los roles `admin` y `user` en el realm `distribuidas`. |
+| `Capturas/07-logout.png` | Pantalla de confirmación tras cerrar sesión completamente en la app y en Keycloak. |
 
 ### Página de inicio
-![Página de inicio](docs/screenshots/01-inicio.png)
+![Página de inicio](Capturas/01-inicio.png)
 
 ### Login en Keycloak
-![Login en Keycloak](docs/screenshots/02-login-keycloak.png)
+![Login en Keycloak](Capturas/02-login-keycloak.png)
 
 ### Dashboard de usuario
-![Dashboard de usuario](docs/screenshots/03-dashboard-usuario.png)
+![Dashboard de usuario](Capturas/03-dashboard-usuario.png)
 
 ### Error 403 en `/admin` (usuario sin permisos)
-![Acceso denegado 403](docs/screenshots/04-admin-403.png)
+![Acceso denegado 403](Capturas/04-admin-403.png)
 
 ### Panel `/admin` (usuario administrador)
-![Panel de administración](docs/screenshots/05-panel-admin.png)
+![Panel de administración](Capturas/05-panel-admin.png)
 
 ### Consola de Keycloak mostrando roles del realm
-![Roles en Keycloak](docs/screenshots/06-keycloak-roles.png)
+![Roles en Keycloak](Capturas/06-keycloak-roles.png)
 
 ### Cierre de sesión
-![Cierre de sesión](docs/screenshots/07-logout.png)
+![Cierre de sesión](Capturas/07-logout.png)
 
 ---
 
@@ -261,9 +261,14 @@ La aplicación consulta el *discovery* en `KEYCLOAK_INTERNAL_URL` y **verifica e
 │   ├── .dockerignore
 │   ├── Dockerfile                     # Multi-etapa (node:20-alpine, usuario no root)
 │   └── package.json
-├── docs/
-│   └── screenshots/
-│       └── .gitkeep
+├── Capturas/                          # Capturas de pantalla referenciadas en el README
+│   ├── 01-inicio.png
+│   ├── 02-login-keycloak.png
+│   ├── 03-dashboard-usuario.png
+│   ├── 04-admin-403.png
+│   ├── 05-panel-admin.png
+│   ├── 06-keycloak-roles.png
+│   └── 07-logout.png
 ├── keycloak/
 │   └── realm-export.json              # Realm distribuidas, roles, clientes y usuarios demo
 ├── .env.example                       # Plantilla documentada de variables de entorno
