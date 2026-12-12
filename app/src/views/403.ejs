@@ -1,0 +1,26 @@
+<%- include('partials/header') %>
+
+<section class="card status-card">
+  <div class="status-code danger">403</div>
+  <h1>Acceso denegado</h1>
+  <p>
+    Tu sesión es válida, pero no cuentas con el rol requerido (<code><%= requiredRole %></code>)
+    para acceder a este recurso.
+  </p>
+  <p>
+    Roles actuales detectados en tu token:
+    <% if (userRoles && userRoles.length) { %>
+      <% userRoles.forEach((role) => { %>
+        <span class="badge <%= role === 'admin' ? 'badge-admin' : 'badge-user' %>"><%= role %></span>
+      <% }) %>
+    <% } else { %>
+      <span class="badge badge-muted">Ninguno</span>
+    <% } %>
+  </p>
+  <div class="hero-actions actions-center">
+    <a href="/dashboard" class="btn btn-primary">Volver al Dashboard</a>
+    <a href="/logout" class="btn btn-secondary">Cambiar de usuario</a>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

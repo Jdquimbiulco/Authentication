@@ -1,0 +1,74 @@
+<%- include('partials/header') %>
+
+<div class="page-header">
+  <div>
+    <h1>Dashboard</h1>
+    <p>Ruta exclusiva para usuarios autenticados mediante Keycloak.</p>
+  </div>
+  <div class="hero-actions">
+    <a href="/profile" class="btn btn-secondary btn-sm">Ver Perfil y Claims</a>
+    <a href="/admin" class="btn btn-secondary btn-sm">Ir a Panel Admin</a>
+  </div>
+</div>
+
+<section class="grid-2">
+  <article class="card">
+    <h2>Información del usuario autenticado</h2>
+    <dl class="info-list">
+      <dt>Usuario</dt>
+      <dd><strong><%= user.username %></strong></dd>
+
+      <dt>Nombre completo</dt>
+      <dd><%= user.fullName %></dd>
+
+      <dt>Correo electrónico</dt>
+      <dd><%= user.email %></dd>
+
+      <dt>Roles asignados</dt>
+      <dd>
+        <% if (user.appRoles && user.appRoles.length) { %>
+          <% user.appRoles.forEach((role) => { %>
+            <span class="badge <%= role === 'admin' ? 'badge-admin' : 'badge-user' %>"><%= role %></span>
+          <% }) %>
+        <% } else { %>
+          <span class="badge badge-muted">Sin roles de aplicación</span>
+        <% } %>
+      </dd>
+    </dl>
+  </article>
+
+  <article class="card">
+    <h2>Estado de la sesión OIDC</h2>
+    <dl class="info-list">
+      <dt>Acceso Admin</dt>
+      <dd>
+        <% if (isAdmin) { %>
+          <span class="badge badge-success">Autorizado</span>
+        <% } else { %>
+          <span class="badge badge-muted">Restringido (requiere rol admin)</span>
+        <% } %>
+      </dd>
+
+      <dt>Expira (access token)</dt>
+      <dd><%= authMeta.expiresAtFormatted %></dd>
+
+      <dt>Refresh token</dt>
+      <dd><%= authMeta.hasRefreshToken ? 'Disponible (renovación automática)' : 'No disponible' %></dd>
+
+      <dt>Renovaciones</dt>
+      <dd><%= authMeta.refreshCount %></dd>
+    </dl>
+  </article>
+</section>
+
+<article class="card">
+  <h3>Prueba de control de acceso por roles</h3>
+  <p>
+    Si iniciaste sesión con el usuario normal (<code>usuario</code>), al hacer clic en
+    <a href="/admin">/admin</a> el servidor te mostrará una página <strong>403 Acceso denegado</strong>.
+    Si iniciaste sesión con <code>admin</code>, podrás ver la lista de usuarios obtenida desde la
+    Admin REST API de Keycloak.
+  </p>
+</article>
+
+<%- include('partials/footer') %>

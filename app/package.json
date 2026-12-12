@@ -1,0 +1,20 @@
+{
+  "name": "espe-distribuidas-keycloak-app",
+  "version": "1.0.0",
+  "description": "Aplicación web Node.js + Express + EJS integrada con Keycloak (OIDC Authorization Code + PKCE)",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "ejs": "3.1.10",
+    "express": "4.21.2",
+    "express-session": "1.18.1",
+    "helmet": "8.0.0",
+    "openid-client": "6.3.3"
+  }
+}

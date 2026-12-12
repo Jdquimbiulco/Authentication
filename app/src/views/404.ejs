@@ -1,0 +1,17 @@
+<%- include('partials/header') %>
+
+<section class="card status-card">
+  <div class="status-code">404</div>
+  <h1>Página no encontrada</h1>
+  <p>
+    La ruta <code><%= requestedPath %></code> no existe en esta aplicación.
+  </p>
+  <div class="hero-actions actions-center">
+    <a href="/" class="btn btn-primary">Ir al Inicio</a>
+    <% if (currentUser) { %>
+      <a href="/dashboard" class="btn btn-secondary">Ir al Dashboard</a>
+    <% } %>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

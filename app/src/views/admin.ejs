@@ -1,0 +1,108 @@
+<%- include('partials/header') %>
+
+<div class="page-header">
+  <div>
+    <h1>Panel de Administración</h1>
+    <p>Acceso exclusivo para usuarios con el rol <code>admin</code>.</p>
+  </div>
+  <div class="hero-actions">
+    <a href="<%= adminConsoleUrl %>" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+      Consola Admin de Keycloak
+    </a>
+    <a href="/dashboard" class="btn btn-secondary btn-sm">Volver al Dashboard</a>
+  </div>
+</div>
+
+<section class="grid-4">
+  <div class="stat-card">
+    <div class="stat-label">Usuarios en el Realm</div>
+    <div class="stat-value"><%= stats.totalUsers %></div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Usuarios activos</div>
+    <div class="stat-value"><%= stats.enabledUsers %></div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Correos verificados</div>
+    <div class="stat-value"><%= stats.verifiedEmails %></div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Realm activo</div>
+    <div class="stat-value"><%= stats.realm %></div>
+  </div>
+</section>
+
+<article class="card">
+  <h2>Usuarios del realm (Admin REST API)</h2>
+  <p>
+    Datos consultados en tiempo real usando el cliente de servicio <code>admin-service</code>
+    (<code>client_credentials</code>) con permiso mínimo de solo lectura <code>view-users</code>.
+  </p>
+
+  <% if (usersError) { %>
+    <div class="alert alert-warning">
+      No se pudo obtener la lista de usuarios desde Keycloak: <%= usersError %>
+    </div>
+  <% } else if (!users.length) { %>
+    <p>No se encontraron usuarios en el realm.</p>
+  <% } else { %>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Usuario</th>
+            <th>Nombre completo</th>
+            <th>Correo electrónico</th>
+            <th>Estado</th>
+            <th>Correo verificado</th>
+            <th>Creado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% users.forEach((u) => { %>
+            <tr>
+              <td><strong><%= u.username %></strong></td>
+              <td><%= u.fullName %></td>
+              <td><%= u.email %></td>
+              <td>
+                <% if (u.enabled) { %>
+                  <span class="badge badge-success">Activo</span>
+                <% } else { %>
+                  <span class="badge badge-muted">Inactivo</span>
+                <% } %>
+              </td>
+              <td><%= u.emailVerified ? 'Sí' : 'No' %></td>
+              <td><%= u.createdAt %></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
+</article>
+
+<article class="card">
+  <h2>Resumen de configuración (datos de ejemplo)</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Evento / Política</th>
+          <th>Origen</th>
+          <th>Estado</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% sampleActivity.forEach((item) => { %>
+          <tr>
+            <td><%= item.event %></td>
+            <td><code><%= item.actor %></code></td>
+            <td><span class="badge badge-user"><%= item.status %></span></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</article>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,62 @@
+<%- include('partials/header') %>
+
+<% if (loggedOut) { %>
+  <div class="alert alert-success" role="status">
+    Has cerrado sesión correctamente tanto en la aplicación como en Keycloak. Al volver a ingresar se te solicitará tu contraseña nuevamente.
+  </div>
+<% } %>
+
+<section class="hero">
+  <span class="hero-eyebrow">OpenID Connect · Authorization Code + PKCE (S256)</span>
+  <h1>Autenticación y Control de Acceso con Keycloak</h1>
+  <p>
+    Aplicación web desarrollada con <strong>Node.js 20, Express y EJS</strong> integrada con
+    <strong>Keycloak 26</strong> y <strong>PostgreSQL</strong> mediante Docker Compose.
+    Demuestra inicio y cierre de sesión federado (RP-initiated logout), autoregistro con rol automático,
+    renovación transparente de tokens y control de acceso basado en roles (RBAC) validado en el servidor.
+  </p>
+
+  <div class="hero-actions">
+    <% if (currentUser) { %>
+      <a href="/dashboard" class="btn btn-primary">Ir al Dashboard</a>
+      <a href="/profile" class="btn btn-secondary">Ver Claims del Token</a>
+      <% if (currentUser.roles && currentUser.roles.includes('admin')) { %>
+        <a href="/admin" class="btn btn-secondary">Panel Admin</a>
+      <% } %>
+    <% } else { %>
+      <a href="/login" class="btn btn-primary">Iniciar sesión con Keycloak</a>
+      <a href="/dashboard" class="btn btn-secondary">Probar ruta protegida (/dashboard)</a>
+    <% } %>
+  </div>
+</section>
+
+<section class="grid-3">
+  <article class="card">
+    <h3>Seguridad Estándar</h3>
+    <p>
+      Implementa el flujo <strong>Authorization Code + PKCE (S256)</strong> validando
+      <code>state</code>, <code>nonce</code> y el <code>issuer</code> estrictamente desde el servidor.
+      Las sesiones usan cookies <code>httpOnly</code> y <code>sameSite=lax</code>.
+    </p>
+  </article>
+
+  <article class="card">
+    <h3>Control de Acceso (RBAC)</h3>
+    <p>
+      Los roles <code>admin</code> y <code>user</code> se leen desde <code>realm_access.roles</code>
+      en el servidor. Los usuarios nuevos reciben el rol <code>user</code> automáticamente y
+      <code>admin</code> accede también a las funciones de usuario.
+    </p>
+  </article>
+
+  <article class="card">
+    <h3>Listo para Docker</h3>
+    <p>
+      El realm <code>distribuidas</code>, los clientes (<code>webapp</code> y <code>admin-service</code>),
+      los roles y los usuarios de demostración se importan de forma automática al ejecutar
+      <code>docker compose up --build</code>.
+    </p>
+  </article>
+</section>
+
+<%- include('partials/footer') %>

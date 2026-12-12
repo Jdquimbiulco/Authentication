@@ -1,0 +1,48 @@
+<%- include('partials/header') %>
+
+<div class="page-header">
+  <div>
+    <h1>Perfil y Claims del Token</h1>
+    <p>Claims decodificados en el servidor (por seguridad no se muestran los JWT sin procesar).</p>
+  </div>
+  <div class="hero-actions">
+    <a href="<%= accountConsoleUrl %>" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+      Abrir consola de cuenta en Keycloak
+    </a>
+    <a href="/dashboard" class="btn btn-secondary btn-sm">Volver al Dashboard</a>
+  </div>
+</div>
+
+<article class="card">
+  <h2>Vigencia y renovación de la sesión</h2>
+  <dl class="info-list">
+    <dt>Emitido (iat)</dt>
+    <dd><%= tokenTiming.issuedAt %></dd>
+
+    <dt>Expira (exp)</dt>
+    <dd><%= tokenTiming.expiresAt %></dd>
+
+    <dt>Última autenticación</dt>
+    <dd><%= tokenTiming.authTime %></dd>
+
+    <dt>Refresh token activo</dt>
+    <dd><%= tokenTiming.hasRefreshToken ? 'Sí' : 'No' %></dd>
+
+    <dt>Renovaciones realizadas</dt>
+    <dd><%= tokenTiming.refreshCount %></dd>
+  </dl>
+</article>
+
+<section class="grid-2">
+  <article class="card">
+    <h3>Claims del ID Token</h3>
+    <pre class="code-block"><code><%= idClaimsJson %></code></pre>
+  </article>
+
+  <article class="card">
+    <h3>Claims del Access Token</h3>
+    <pre class="code-block"><code><%= accessClaimsJson %></code></pre>
+  </article>
+</section>
+
+<%- include('partials/footer') %>

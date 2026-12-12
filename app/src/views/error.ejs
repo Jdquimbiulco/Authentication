@@ -1,0 +1,16 @@
+<%- include('partials/header') %>
+
+<section class="card status-card">
+  <div class="status-code danger"><%= statusCode || 500 %></div>
+  <h1><%= title || 'Error inesperado' %></h1>
+  <p><%= message %></p>
+  <% if (details) { %>
+    <p><small><%= details %></small></p>
+  <% } %>
+  <div class="hero-actions actions-center">
+    <a href="/" class="btn btn-primary">Volver al Inicio</a>
+    <a href="/login" class="btn btn-secondary">Reintentar inicio de sesión</a>
+  </div>
+</section>
+
+<%- include('partials/footer') %>
