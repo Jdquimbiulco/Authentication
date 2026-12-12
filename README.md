@@ -59,7 +59,7 @@ sequenceDiagram
     App->>App: Valida state
     App->>KC: POST http://keycloak:8080/.../token (code + code_verifier + client_secret)
     KC-->>App: access_token, id_token, refresh_token
-    App->>App: Valida firma, issuer, audience y nonce; lee realm_access.roles
+    App->>App: Valida firma, issuer, audience, nonce y realm_access.roles
     App-->>U: Cookie de sesión (httpOnly, sameSite=lax) y redirect a /dashboard
 ```
 
