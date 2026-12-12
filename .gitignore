@@ -1,0 +1,18 @@
+# Variables de entorno reales (no subir al repositorio)
+.env
+.env.*
+!.env.example
+
+# Dependencias de Node.js
+node_modules/
+app/node_modules/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Sistema operativo / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
