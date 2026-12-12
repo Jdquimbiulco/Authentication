@@ -2,49 +2,48 @@
 
 <div class="page-header">
   <div>
-    <h1>Panel de Administración</h1>
-    <p>Acceso exclusivo para usuarios con el rol <code>admin</code>.</p>
+    <h1>Panel de administración</h1>
+    <p>Directorio del realm consultado en el servidor con el cliente de servicio <code>admin-service</code>.</p>
   </div>
-  <div class="hero-actions">
+  <div class="action-row">
     <a href="<%= adminConsoleUrl %>" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
-      Consola Admin de Keycloak
+      Abrir consola de Keycloak
     </a>
-    <a href="/dashboard" class="btn btn-secondary btn-sm">Volver al Dashboard</a>
+    <a href="/dashboard" class="btn btn-secondary btn-sm">Volver al dashboard</a>
   </div>
 </div>
 
-<section class="grid-4">
-  <div class="stat-card">
-    <div class="stat-label">Usuarios en el Realm</div>
-    <div class="stat-value"><%= stats.totalUsers %></div>
+<section class="metrics-strip" aria-label="Resumen del realm">
+  <div class="metric-item">
+    <div class="metric-label">Usuarios en el realm</div>
+    <div class="metric-value"><%= stats.totalUsers %></div>
   </div>
-  <div class="stat-card">
-    <div class="stat-label">Usuarios activos</div>
-    <div class="stat-value"><%= stats.enabledUsers %></div>
+  <div class="metric-item">
+    <div class="metric-label">Cuentas activas</div>
+    <div class="metric-value"><%= stats.enabledUsers %></div>
   </div>
-  <div class="stat-card">
-    <div class="stat-label">Correos verificados</div>
-    <div class="stat-value"><%= stats.verifiedEmails %></div>
+  <div class="metric-item">
+    <div class="metric-label">Correos verificados</div>
+    <div class="metric-value"><%= stats.verifiedEmails %></div>
   </div>
-  <div class="stat-card">
-    <div class="stat-label">Realm activo</div>
-    <div class="stat-value"><%= stats.realm %></div>
+  <div class="metric-item">
+    <div class="metric-label">Realm activo</div>
+    <div class="metric-value is-realm"><%= stats.realm %></div>
   </div>
 </section>
 
-<article class="card">
-  <h2>Usuarios del realm (Admin REST API)</h2>
-  <p>
-    Datos consultados en tiempo real usando el cliente de servicio <code>admin-service</code>
-    (<code>client_credentials</code>) con permiso mínimo de solo lectura <code>view-users</code>.
+<article class="sheet">
+  <h2>Usuarios registrados</h2>
+  <p class="sheet-note">
+    Datos obtenidos mediante <code>client_credentials</code> con permiso mínimo de solo lectura (<code>view-users</code>).
   </p>
 
   <% if (usersError) { %>
     <div class="alert alert-warning">
-      No se pudo obtener la lista de usuarios desde Keycloak: <%= usersError %>
+      No se pudo consultar la lista de usuarios en Keycloak: <%= usersError %>
     </div>
   <% } else if (!users.length) { %>
-    <p>No se encontraron usuarios en el realm.</p>
+    <p class="sheet-note">Todavía no hay usuarios registrados en este realm.</p>
   <% } else { %>
     <div class="table-wrap">
       <table>
@@ -55,7 +54,7 @@
             <th>Correo electrónico</th>
             <th>Estado</th>
             <th>Correo verificado</th>
-            <th>Creado</th>
+            <th>Fecha de creación</th>
           </tr>
         </thead>
         <tbody>
@@ -81,13 +80,13 @@
   <% } %>
 </article>
 
-<article class="card">
-  <h2>Resumen de configuración (datos de ejemplo)</h2>
+<article class="sheet">
+  <h2>Políticas y actividad de referencia</h2>
   <div class="table-wrap">
     <table>
       <thead>
         <tr>
-          <th>Evento / Política</th>
+          <th>Evento o política</th>
           <th>Origen</th>
           <th>Estado</th>
         </tr>

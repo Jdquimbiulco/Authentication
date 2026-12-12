@@ -2,45 +2,51 @@
 
 <div class="page-header">
   <div>
-    <h1>Perfil y Claims del Token</h1>
-    <p>Claims decodificados en el servidor (por seguridad no se muestran los JWT sin procesar).</p>
+    <h1>Perfil y claims del token</h1>
+    <p>Contenido decodificado en el servidor. Los tokens JWT sin procesar nunca se exponen en el navegador.</p>
   </div>
-  <div class="hero-actions">
+  <div class="action-row">
     <a href="<%= accountConsoleUrl %>" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
-      Abrir consola de cuenta en Keycloak
+      Gestionar cuenta en Keycloak
     </a>
-    <a href="/dashboard" class="btn btn-secondary btn-sm">Volver al Dashboard</a>
+    <a href="/dashboard" class="btn btn-secondary btn-sm">Volver al dashboard</a>
   </div>
 </div>
 
-<article class="card">
-  <h2>Vigencia y renovación de la sesión</h2>
-  <dl class="info-list">
-    <dt>Emitido (iat)</dt>
-    <dd><%= tokenTiming.issuedAt %></dd>
-
-    <dt>Expira (exp)</dt>
-    <dd><%= tokenTiming.expiresAt %></dd>
-
-    <dt>Última autenticación</dt>
-    <dd><%= tokenTiming.authTime %></dd>
-
-    <dt>Refresh token activo</dt>
-    <dd><%= tokenTiming.hasRefreshToken ? 'Sí' : 'No' %></dd>
-
-    <dt>Renovaciones realizadas</dt>
-    <dd><%= tokenTiming.refreshCount %></dd>
+<article class="sheet">
+  <h2>Vigencia de la sesión</h2>
+  <dl class="meta-row">
+    <div class="meta-item">
+      <dt>Emitido (iat)</dt>
+      <dd><%= tokenTiming.issuedAt %></dd>
+    </div>
+    <div class="meta-item">
+      <dt>Expira (exp)</dt>
+      <dd><%= tokenTiming.expiresAt %></dd>
+    </div>
+    <div class="meta-item">
+      <dt>Última autenticación</dt>
+      <dd><%= tokenTiming.authTime %></dd>
+    </div>
+    <div class="meta-item">
+      <dt>Refresh token</dt>
+      <dd><%= tokenTiming.hasRefreshToken ? 'Activo' : 'Inactivo' %></dd>
+    </div>
+    <div class="meta-item">
+      <dt>Renovaciones</dt>
+      <dd><%= tokenTiming.refreshCount %></dd>
+    </div>
   </dl>
 </article>
 
-<section class="grid-2">
-  <article class="card">
-    <h3>Claims del ID Token</h3>
+<section class="sheet-grid">
+  <article class="sheet">
+    <h2>ID Token</h2>
     <pre class="code-block"><code><%= idClaimsJson %></code></pre>
   </article>
 
-  <article class="card">
-    <h3>Claims del Access Token</h3>
+  <article class="sheet">
+    <h2>Access Token</h2>
     <pre class="code-block"><code><%= accessClaimsJson %></code></pre>
   </article>
 </section>

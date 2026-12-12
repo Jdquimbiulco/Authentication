@@ -4,14 +4,26 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title><%= title %></title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
   <link rel="stylesheet" href="/css/styles.css" />
 </head>
 <body>
   <header class="navbar">
     <div class="navbar-inner">
       <a href="/" class="brand">
-        <span class="brand-badge">KC</span>
-        <span>ESPE · Auth Keycloak</span>
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter">
+            <rect x="4" y="10" width="16" height="10"></rect>
+            <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+          </svg>
+        </span>
+        <span>Identidad ESPE</span>
+        <span class="brand-sub">Keycloak 26</span>
       </a>
 
       <nav class="nav-links" aria-label="Navegación principal">
@@ -23,12 +35,12 @@
           <% if (currentUser.roles && currentUser.roles.includes('admin')) { %>
             <a href="/admin" class="nav-link <%= currentPath === '/admin' ? 'active' : '' %>">Admin</a>
           <% } %>
-          <a href="/logout" class="btn btn-danger btn-sm">Cerrar sesión</a>
+          <a href="/logout" class="btn btn-danger btn-sm nav-action">Cerrar sesión</a>
         <% } else { %>
-          <a href="/login" class="btn btn-primary btn-sm">Iniciar sesión</a>
+          <a href="/login" class="btn btn-primary btn-sm nav-action">Iniciar sesión</a>
         <% } %>
       </nav>
     </div>
   </header>
 
-  <main class="container">
+  <main class="container reveal">
